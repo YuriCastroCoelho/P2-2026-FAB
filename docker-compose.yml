@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: "200412"
       POSTGRES_DB: ${POSTGRES_DB:-app_dev}
     ports:
       - "5432:5432"
@@ -24,11 +24,10 @@ services:
     restart: "no"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: "200412"
       POSTGRES_DB: ${POSTGRES_DB_TEST:-app_test}
     ports:
       - "5434:5432"
-    # sem volume — dados descartáveis
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB_TEST:-app_test}"]
       interval: 5s
