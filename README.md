@@ -60,6 +60,15 @@ tests/test_produtos.py::test_criar_produto_payload_invalido[payload_invalido2] P
 tests/test_produtos.py::test_criar_produto_payload_invalido[payload_invalido3] PASSED                                                                                  [ 92%]
 tests/test_produtos.py::test_isolamento_banco_limpo PASSED                                                                                                             [100%]
 
+============================================================================== tests coverage ========================================
+______________________________________________________________ coverage: platform win32, python 3.13.3-final-0 ______________________________________________________________
+
+Name      Stmts   Miss  Cover
+-----------------------------
+main.py      66      6    91%
+-----------------------------
+TOTAL        66      6    91%
+
 ============================================================================ 13 passed in 0.89s ===============================
 
 Como o Isolamento Funciona (Resumo Prático)
