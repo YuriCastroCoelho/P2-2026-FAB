@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 from typing import List
 
 from dotenv import load_dotenv
@@ -29,8 +30,6 @@ class Produto(Base):
     ativo   = Column(Boolean, default=True, nullable=False)
 
 
-Base.metadata.create_all(bind=engine)
-
 class ProdutoCreate(BaseModel):
     nome:    str   = Field(..., min_length=1, description="Nome do produto")
     preco:   float = Field(..., gt=0, description="Preço deve ser maior que zero")
@@ -47,6 +46,7 @@ class ProdutoOut(BaseModel):
     estoque: int
     ativo:   bool
 
+
 def get_db():
     db = SessionLocal()
     try:
@@ -54,10 +54,18 @@ def get_db():
     finally:
         db.close()
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
 app = FastAPI(
     title="API de Produtos",
     description="CRUD de produtos com FastAPI + SQLAlchemy + PostgreSQL",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 
