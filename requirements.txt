@@ -4,7 +4,8 @@ sqlalchemy
 psycopg2-binary
 pydantic
 pytest
-httpx
+httpx2
 pytest-cov
 python-dotenv
 pytest-asyncio
+pytest-env
